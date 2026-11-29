@@ -1,5 +1,6 @@
 package app.commerce.catalog.application;
 
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -55,6 +56,14 @@ public class ProductService {
 	public Product deactivate(UUID id) {
 		Product product = get(id);
 		product.deactivate();
+		return products.save(product);
+	}
+
+	/** Substitui todos os atributos descritivos do produto (PUT). */
+	@Transactional
+	public Product replaceAttributes(UUID id, Map<String, String> attributes) {
+		Product product = get(id);
+		product.replaceAttributes(attributes);
 		return products.save(product);
 	}
 

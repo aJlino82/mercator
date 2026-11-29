@@ -40,6 +40,11 @@ class JpaProductRepository implements ProductRepository {
 	}
 
 	@Override
+	public boolean variantSkuTaken(String sku, UUID exceptVariantId) {
+		return jpa.existsVariantSku(sku, exceptVariantId);
+	}
+
+	@Override
 	public PageResult<Product> findPage(Boolean active, int page, int size) {
 		Pageable pageable = PageRequest.of(page, size, Sort.by("name"));
 		Page<Product> result = active == null ? jpa.findAll(pageable) : jpa.findByActive(active, pageable);

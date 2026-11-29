@@ -1,8 +1,11 @@
 spring:
   application:
     name: commerce
+  # Lê o .env da raiz do projeto (fora do Git). Variáveis de ambiente reais têm prioridade.
+  config:
+    import: optional:file:.env[.properties]
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/commerce}
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:commerce_db}}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:}
   jpa:
