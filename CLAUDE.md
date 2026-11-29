@@ -24,6 +24,9 @@ Regras de economia:
 - Não repasse contexto que o agente pode ler sozinho num arquivo.
 - Tarefas independentes em paralelo; nunca dois agentes no mesmo arquivo.
 - Se o haiku devolver dúvida, decida e devolva; só suba de nível se falhar.
+- Continuação do mesmo assunto: continue a execução anterior do agente (já tem o contexto). Assunto novo: execução nova.
+- Edição trivial (status de ADR, linha de índice): o orquestrador faz direto; abrir agente custa mais que a tarefa.
+- Ao mudar a estratégia, avise o usuário em uma ou duas linhas (ele quer aprender para os próximos projetos).
 
 ## Regras do projeto
 

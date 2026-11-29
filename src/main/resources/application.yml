@@ -1,6 +1,6 @@
 spring:
   application:
-    name: commerce
+    name: mercator
   # Lê o .env da raiz do projeto (fora do Git). Variáveis de ambiente reais têm prioridade.
   config:
     import: optional:file:.env[.properties]

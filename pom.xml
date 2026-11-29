@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>app.commerce</groupId>
-	<artifactId>commerce</artifactId>
+	<groupId>br.com.mercator</groupId>
+	<artifactId>mercator</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>commerce</name>
-	<description>Nucleo de vendas para pequenos negocios</description>
+	<name>mercator</name>
+	<description>Mercator: gestao de vendas para lanchonetes e pequenos negocios</description>
 	<url/>
 	<licenses>
 		<license/>
