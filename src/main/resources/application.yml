@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: commerce
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/commerce}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+# Branding: valores padrão da lanchonete. Nome do sistema ainda não decidido.
+# YAML é lido em UTF-8 (o .properties do Spring Boot é ISO-8859-1 e quebra acentos).
+app:
+  branding:
+    name: Lanchonete
+    business-name: Lanchonete
+    logo-url: ""
+    labels:
+      catalog: Cardápio
+      order: Comanda
+      fulfillment: Cozinha
+      preparation: Preparo
