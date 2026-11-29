@@ -1,5 +1,6 @@
 package br.com.mercator.catalog;
 
+import br.com.mercator.shared.Texts;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
