@@ -12,4 +12,8 @@ public interface CatalogQueries {
 	/** Busca do leitor de código de barras: variação ativa de produto ativo; vazio caso contrário. */
 	Optional<ProductSnapshot> findSellableByBarcode(String barcode);
 
+
+	/** A variação existe e está viva (não excluída), ativa ou não; usado por módulos que guardam dados por variação. */
+	boolean variantExists(UUID variantId);
+
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -37,6 +38,13 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(IllegalArgumentException.class)
 	ResponseEntity<ProblemDetail> invalidArgument(IllegalArgumentException ex) {
 		return problem(HttpStatus.BAD_REQUEST, "validation", "Dados inválidos", "VALIDATION", ex.getMessage());
+	}
+
+	/** Duas alterações concorrentes no mesmo registro versionado (@Version): quem chegou depois recarrega e tenta de novo. */
+	@ExceptionHandler(OptimisticLockingFailureException.class)
+	ResponseEntity<ProblemDetail> optimisticLock(OptimisticLockingFailureException ex) {
+		return problem(HttpStatus.CONFLICT, "conflict", "Conflito de concorrência", "CONCURRENT_UPDATE",
+				"O registro foi alterado por outra operação; recarregue e tente novamente");
 	}
 
 	/** Rede de segurança para corridas em constraints únicas do banco. */

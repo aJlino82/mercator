@@ -28,4 +28,9 @@ interface ProductRepository extends JpaRepository<Product, UUID> {
 	@Query("select count(v) > 0 from ProductVariant v where v.barcode = :barcode and v.id <> :exceptId")
 	boolean variantBarcodeTaken(@Param("barcode") String barcode, @Param("exceptId") UUID exceptId);
 
+
+	/** Há variação viva com este id, dentro de produto vivo? */
+	@Query("select count(v) > 0 from Product p join p.variants v where v.id = :variantId")
+	boolean variantExists(@Param("variantId") UUID variantId);
+
 }

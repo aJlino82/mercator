@@ -30,6 +30,12 @@ class CatalogQueriesService implements CatalogQueries {
 
 	@Override
 	@Transactional(readOnly = true)
+	public boolean variantExists(UUID variantId) {
+		return variantId != null && products.variantExists(variantId);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
 	public Optional<ProductSnapshot> findSellableByBarcode(String barcode) {
 		if (barcode == null || barcode.isBlank()) {
 			return Optional.empty();
